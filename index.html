@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grand Palace Theater — Now Playing</title>
+<meta name="description" content="Walk in under the marquee, pick a poster, and watch a classic movie. Free, every night.">
+<meta name="theme-color" content="#12060d">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#ffd873;--gold2:#ffb52e;--red:#8f1020;--red2:#c21830;--cream:#fff3d6}
+html,body{background:#0b0410;color:var(--cream);font-family:Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+/* ---------- OUTSIDE ---------- */
+#outside{min-height:100dvh;background:
+ radial-gradient(900px 420px at 50% -60px,rgba(255,181,46,.28),transparent 65%),
+ radial-gradient(600px 300px at 8% 30%,rgba(194,24,48,.20),transparent 60%),
+ radial-gradient(600px 300px at 92% 30%,rgba(194,24,48,.20),transparent 60%),
+ linear-gradient(#160826 0%,#1d0a2e 34%,#12060d 70%,#07030a 100%);padding:0 14px 46px;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1.5px 1.5px at 12% 8%,#fff,transparent),radial-gradient(1px 1px at 32% 4%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 10%,#ffe9b0,transparent),radial-gradient(1px 1px at 76% 5%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 12%,#fff,transparent),radial-gradient(1px 1px at 45% 15%,#fff,transparent),radial-gradient(1px 1px at 22% 18%,#ffe9b0,transparent),radial-gradient(1px 1px at 67% 20%,#fff,transparent)}
+.wrap{position:relative;max-width:1060px;margin:0 auto}
+.blade{margin:22px auto 0;width:max-content;max-width:94vw;text-align:center;background:linear-gradient(#a31325,#6d0a18);border:3px solid var(--gold2);border-radius:14px;padding:8px 26px 10px;box-shadow:0 0 34px rgba(255,181,46,.45),inset 0 0 22px rgba(0,0,0,.55)}
+.blade h1{font-size:clamp(30px,7.5vw,58px);letter-spacing:.14em;color:var(--gold);text-shadow:0 0 6px #ffb52e,0 0 18px #ff8a00,0 2px 0 #5c2b00;line-height:1.05}
+.blade p{letter-spacing:.55em;font-size:clamp(10px,2.6vw,15px);color:#ffe9b0;margin-top:2px}
+.marquee{margin:16px auto 0;background:linear-gradient(#fff8e2,#ffe9b8);color:#4a1405;border-radius:10px;padding:20px 18px 16px;text-align:center;position:relative;box-shadow:0 14px 44px rgba(0,0,0,.6),0 0 46px rgba(255,200,80,.35)}
+.marquee:before{content:"";position:absolute;inset:7px;border:3px dotted #c21830;border-radius:7px;pointer-events:none}
+.bulbs{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+.bulbs.top{top:-9px}.bulbs.bot{bottom:-9px}
+.bulbs i{width:15px;height:15px;border-radius:50%;background:#fff2b8;box-shadow:0 0 10px 3px rgba(255,200,60,.9);animation:chase 1s infinite alternate}
+.bulbs i:nth-child(even){animation-delay:.5s}
+@keyframes chase{from{opacity:.25;box-shadow:0 0 2px 0 rgba(255,200,60,.4)}to{opacity:1}}
+.marquee .now{letter-spacing:.5em;font-size:clamp(11px,3vw,16px);color:#8f1020;font-weight:bold}
+.marquee h2{font-size:clamp(26px,6.4vw,52px);line-height:1.08;text-transform:uppercase;letter-spacing:.03em;margin:6px 0 4px;min-height:1.1em}
+.marquee .sub{font-size:clamp(14px,3.6vw,20px);font-style:italic;color:#7a3a10}
+.marquee .free{display:inline-block;margin-top:10px;background:#8f1020;color:#ffe9b0;padding:5px 16px;border-radius:999px;letter-spacing:.22em;font-size:clamp(11px,3vw,14px);font-weight:bold}
+.doors{display:flex;justify-content:center;gap:10px;margin:20px auto 4px;max-width:560px}
+.door{flex:1;height:104px;border-radius:70px 70px 6px 6px;background:linear-gradient(rgba(255,216,115,.30),rgba(255,216,115,.06)),linear-gradient(#3a0d1e,#1c0612);border:2px solid rgba(255,216,115,.55);position:relative;box-shadow:inset 0 0 26px rgba(255,181,46,.35)}
+.door:after{content:"";position:absolute;top:52%;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px #ffb52e}
+.door:nth-child(odd):after{right:12px}.door:nth-child(even):after{left:12px}
+.ticket{text-align:center;letter-spacing:.34em;font-size:12px;color:#ffcf7d;margin:8px 0 2px}
+h3.pick{text-align:center;font-size:clamp(19px,5vw,27px);letter-spacing:.18em;color:var(--gold);margin:26px 0 4px;text-shadow:0 0 14px rgba(255,181,46,.6)}
+.picksub{text-align:center;color:#d9c9a8;font-style:italic;margin-bottom:14px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.chip{background:rgba(255,243,214,.08);color:var(--cream);border:1px solid rgba(255,216,115,.5);border-radius:999px;padding:8px 16px;font-size:14px;letter-spacing:.06em}
+.chip.on{background:var(--gold2);color:#3d1500;font-weight:bold;border-color:var(--gold2)}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px}
+@media(max-width:520px){.posters{grid-template-columns:repeat(2,1fr);gap:12px}.door{height:82px}}
+.poster{background:#1d0a14;border:2px solid rgba(255,216,115,.35);border-radius:8px;overflow:hidden;text-align:left;color:var(--cream);padding:0;transition:transform .18s,box-shadow .18s,border-color .18s;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.poster:hover,.poster:focus-visible{transform:translateY(-4px) scale(1.02);border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.7),0 0 24px rgba(255,181,46,.45);outline:none}
+.poster .art{aspect-ratio:2/3;background:#2a1020;position:relative;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster .art:after{content:"▶ WALK IN";position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.88));color:var(--gold);text-align:center;letter-spacing:.24em;font-size:12px;font-weight:bold;padding:22px 0 9px;opacity:0;transition:opacity .18s}
+.poster:hover .art:after,.poster:focus-visible .art:after{opacity:1}
+@media(hover:none){.poster .art:after{opacity:1}}
+.poster .meta{padding:10px 11px 12px}
+.poster .t{font-size:16px;font-weight:bold;line-height:1.2}
+.poster .y{color:#ffcf7d;font-size:13px;margin-top:3px;letter-spacing:.08em}
+.foot{text-align:center;color:#9d8b6d;font-size:13px;margin-top:34px;line-height:1.6}
+/* ---------- WALK IN ---------- */
+#walkin{position:fixed;inset:0;background:#000;z-index:40;display:none;align-items:center;justify-content:center;overflow:hidden}
+#walkin.show{display:flex}
+#walkin .glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(255,200,90,.95),rgba(255,140,40,.45) 45%,rgba(0,0,0,0) 75%);animation:glowin 1.5s ease forwards}
+@keyframes glowin{from{transform:scale(.25);opacity:.4}to{transform:scale(2.6);opacity:1}}
+#walkin p{position:relative;color:#fff3d6;letter-spacing:.4em;font-size:clamp(13px,4vw,19px);text-shadow:0 2px 14px #000;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+/* ---------- AUDITORIUM ---------- */
+#inside{display:none;min-height:100dvh;background:radial-gradient(1000px 500px at 50% -80px,rgba(194,24,48,.35),transparent 60%),linear-gradient(#180510,#0a0208 60%,#050104);padding:14px 12px 30px}
+#inside.show{display:block}
+.stage{max-width:1020px;margin:0 auto}
+.proscenium{position:relative;background:linear-gradient(#2a0714,#16030c);border:3px solid rgba(255,216,115,.5);border-radius:14px;padding:clamp(8px,2.4vw,22px);box-shadow:0 24px 60px rgba(0,0,0,.8),inset 0 0 60px rgba(0,0,0,.7)}
+.valance{height:clamp(30px,7vw,58px);border-radius:8px 8px 50% 50%/8px 8px 100% 100%;background:repeating-linear-gradient(90deg,#7d0d1e 0 26px,#a31325 26px 40px,#5c0815 40px 56px);box-shadow:0 10px 22px rgba(0,0,0,.65);position:relative;z-index:5;margin-bottom:-6px}
+.screenwrap{position:relative;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 0 70px rgba(255,240,200,.22)}
+video{width:100%;height:100%;display:block;background:#000}
+.curtain{position:absolute;top:0;bottom:0;width:52%;z-index:4;background:repeating-linear-gradient(90deg,#6d0a18 0 22px,#a31325 22px 36px,#4d0510 36px 52px);transition:transform 2.6s cubic-bezier(.6,.05,.25,1);box-shadow:inset 0 0 60px rgba(0,0,0,.75)}
+.curtain.l{left:0;border-right:4px solid rgba(255,216,115,.65)}
+.curtain.r{right:0;border-left:4px solid rgba(255,216,115,.65)}
+.open .curtain.l{transform:translateX(-97%)}
+.open .curtain.r{transform:translateX(97%)}
+#loading{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#ffe9b0;text-align:center;padding:20px;background:radial-gradient(60% 60% at 50% 50%,#241016,#000)}
+#loading .big{font-size:clamp(19px,5vw,30px);letter-spacing:.14em}
+#loading .small{color:#c9b48c;font-style:italic}
+.seats{display:flex;justify-content:center;gap:clamp(3px,1.2vw,10px);margin-top:16px;overflow:hidden}
+.seat{flex:0 0 auto;width:clamp(30px,7.5vw,58px);height:clamp(26px,6vw,46px);background:linear-gradient(#5c0a16,#2c040c);border-radius:14px 14px 6px 6px;box-shadow:inset 0 4px 0 rgba(255,120,130,.25),0 6px 14px rgba(0,0,0,.7)}
+.nowplaying{text-align:center;margin:20px auto 6px;max-width:760px}
+.nowplaying .np{letter-spacing:.44em;font-size:12px;color:#ffcf7d}
+.nowplaying h2{font-size:clamp(25px,6vw,42px);line-height:1.12;margin:5px 0}
+.nowplaying .meta{color:#ffcf7d;letter-spacing:.1em}
+.nowplaying .desc{color:#e6d7b8;font-style:italic;line-height:1.55;margin-top:9px;font-size:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{background:linear-gradient(#c21830,#7d0d1e);color:#ffe9b0;border:1px solid rgba(255,216,115,.65);border-radius:999px;padding:12px 22px;font-size:15px;letter-spacing:.08em;box-shadow:0 8px 20px rgba(0,0,0,.55)}
+.btn.gold{background:linear-gradient(#ffd873,#ffb52e);color:#3d1500;font-weight:bold}
+.btn:active{transform:scale(.97)}
+.hint{text-align:center;color:#9d8b6d;font-size:13px;margin-top:14px;line-height:1.6}
+</style></head><body>
+
+<section id="outside"><div class="stars"></div><div class="wrap">
+ <div class="blade"><h1>GRAND PALACE</h1><p>MOVIE THEATER</p></div>
+ <div class="marquee"><div class="bulbs top" id="bulbsTop"></div><div class="bulbs bot" id="bulbsBot"></div>
+  <div class="now">★ NOW SHOWING ★</div><h2 id="featTitle">Tonight</h2>
+  <div class="sub" id="featSub"></div><br><span class="free">FREE ADMISSION · EVERY NIGHT</span></div>
+ <div class="doors" aria-hidden="true"><div class="door"></div><div class="door"></div><div class="door"></div><div class="door"></div></div>
+ <div class="ticket">— TICKETS —</div>
+ <h3 class="pick">PICK A POSTER &amp; WALK IN</h3>
+ <p class="picksub">Tap any poster. The curtains open and your movie starts.</p>
+ <div class="chips" id="chips"></div>
+ <div class="posters" id="posters"></div>
+ <p class="foot">Classic films, free to watch.<br>Best with the lights off and the sound up. 🍿</p>
+</div></section>
+
+<div id="walkin"><div class="glow"></div><p id="walkText">WALKING IN…</p></div>
+
+<section id="inside"><div class="stage">
+ <div class="proscenium"><div class="valance"></div>
+  <div class="screenwrap" id="screenwrap">
+   <div id="loading"><div class="big" id="loadTitle"></div><div class="small">Dimming the lights… your movie is starting.</div></div>
+   <video id="video" controls playsinline preload="auto"></video>
+   <div class="curtain l"></div><div class="curtain r"></div>
+  </div>
+  <div class="seats" aria-hidden="true"></div>
+ </div>
+ <div class="nowplaying"><div class="np">★ NOW PLAYING ★</div><h2 id="npTitle"></h2>
+  <div class="meta" id="npMeta"></div><p class="desc" id="npDesc"></p></div>
+ <div class="controls">
+  <button class="btn gold" id="fsBtn">⛶ Full Screen</button>
+  <button class="btn" id="restartBtn">↺ Start Over</button>
+  <button class="btn" id="backBtn">← Back Outside</button>
+ </div>
+ <p class="hint">Use the player controls to pause, rewind, or turn it up.<br>Picking another poster starts a new show.</p>
+</div></section>
+
+<script>
+var MOVIES=[
+ {
+  "title": "Night of the Living Dead",
+  "year": 1968,
+  "genre": "Horror",
+  "dur": 5745,
+  "desc": "Romero's grainy, terrifying original. \u201cThey're coming to get you, Barbara.\u201d",
+  "url": "https://dn600306.us.archive.org/0/items/NightOfTheLivingDead-MPEG/NightOfTheLivingDead_512kb.mp4",
+  "alt": "https://archive.org/download/NightOfTheLivingDead-MPEG/NightOfTheLivingDead_512kb.mp4",
+  "poster": "https://archive.org/services/img/NightOfTheLivingDead-MPEG"
+ },
+ {
+  "title": "House on Haunted Hill",
+  "year": 1959,
+  "genre": "Horror",
+  "dur": 4483,
+  "desc": "Vincent Price offers five strangers $10,000 each to survive one night in a haunted house.",
+  "url": "https://dn800307.us.archive.org/0/items/House_On_Haunted_Hill.avi/The_House_on_Haunted_Hill_512kb.mp4",
+  "alt": "https://archive.org/download/House_On_Haunted_Hill.avi/The_House_on_Haunted_Hill_512kb.mp4",
+  "poster": "https://archive.org/services/img/House_On_Haunted_Hill.avi"
+ },
+ {
+  "title": "Carnival of Souls",
+  "year": 1962,
+  "genre": "Horror",
+  "dur": 4980,
+  "desc": "A church organist survives a car crash and drifts into a dreamlike, ghoul-haunted Utah.",
+  "url": "https://dn600308.us.archive.org/0/items/CarnivalofSouls/CarnivalOfSouls_512kb.mp4",
+  "alt": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls_512kb.mp4",
+  "poster": "https://archive.org/services/img/CarnivalofSouls"
+ },
+ {
+  "title": "Nosferatu",
+  "year": 1922,
+  "genre": "Horror",
+  "dur": 5514,
+  "desc": "Murnau's unauthorized Dracula \u2014 Max Schreck's Count Orlok still casts the longest shadow in horror.",
+  "url": "https://ia801809.us.archive.org/25/items/Nosferatu1922_58/Nosferatu-mid-3.mp4",
+  "alt": "https://archive.org/download/Nosferatu1922_58/Nosferatu-mid-3.mp4",
+  "poster": "https://archive.org/services/img/Nosferatu1922_58"
+ },
+ {
+  "title": "White Zombie",
+  "year": 1932,
+  "genre": "Horror",
+  "dur": 4006,
+  "desc": "Bela Lugosi as Murder Legendre, turning the living into zombie labor in a Haitian sugar mill. The first zombie movie.",
+  "url": "https://dn600300.us.archive.org/0/items/White_Zombie_ACM/White_Zombie_512kb.mp4",
+  "alt": "https://archive.org/download/White_Zombie_ACM/White_Zombie_512kb.mp4",
+  "poster": "https://archive.org/services/img/White_Zombie_ACM"
+ },
+ {
+  "title": "Spider Baby",
+  "year": 1967,
+  "genre": "Horror",
+  "dur": 4821,
+  "desc": "Lon Chaney Jr. cares for three very strange siblings in a decaying mansion. Jack Hill's cult classic, shot in 1964.",
+  "url": "https://ia801905.us.archive.org/4/items/SPIDERBABY1964_0/SPIDER_BABY_1964_mpeg2video_mpeg2video_512kb.mp4",
+  "alt": "https://archive.org/download/SPIDERBABY1964_0/SPIDER_BABY_1964_mpeg2video_mpeg2video_512kb.mp4",
+  "poster": "https://archive.org/services/img/SPIDERBABY1964_0"
+ },
+ {
+  "title": "His Girl Friday",
+  "year": 1940,
+  "genre": "Comedy",
+  "dur": 5504,
+  "desc": "Cary Grant and Rosalind Russell talk at 240 words a minute in Howard Hawks' screwball masterpiece.",
+  "url": "https://dn601203.us.archive.org/0/items/his_girl_friday_ipod/his_girl_friday_512kb.mp4",
+  "alt": "https://archive.org/download/his_girl_friday_ipod/his_girl_friday_512kb.mp4",
+  "poster": "https://archive.org/services/img/his_girl_friday_ipod"
+ },
+ {
+  "title": "Nothing Sacred",
+  "year": 1937,
+  "genre": "Comedy",
+  "dur": 4450,
+  "desc": "Carole Lombard fakes a fatal illness and becomes a national sensation in this Technicolor screwball classic.",
+  "url": "https://dn600309.us.archive.org/0/items/NothingSacred/NothingSacred.mp4",
+  "alt": "https://archive.org/download/NothingSacred/NothingSacred.mp4",
+  "poster": "https://archive.org/services/img/NothingSacred"
+ },
+ {
+  "title": "The Flying Deuces",
+  "year": 1939,
+  "genre": "Comedy",
+  "dur": 3905,
+  "desc": "Laurel and Hardy join the French Foreign Legion. It goes about as well as you'd expect.",
+  "url": "https://dn600302.us.archive.org/0/items/TheFlyingDeuces360p/The-Flying-Deuces-360p.mp4",
+  "alt": "https://archive.org/download/TheFlyingDeuces360p/The-Flying-Deuces-360p.mp4",
+  "poster": "https://archive.org/services/img/TheFlyingDeuces360p"
+ },
+ {
+  "title": "Beat the Devil",
+  "year": 1953,
+  "genre": "Comedy",
+  "dur": 5357,
+  "desc": "Bogart, John Huston and Truman Capote's script: a shaggy, witty caper in Italy.",
+  "url": "https://dn600206.us.archive.org/0/items/BeatTheDevil1953/BeatTheDevil1954_512kb.mp4",
+  "alt": "https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954_512kb.mp4",
+  "poster": "https://archive.org/services/img/BeatTheDevil1953"
+ },
+ {
+  "title": "The Little Shop of Horrors",
+  "year": 1960,
+  "genre": "Comedy",
+  "dur": 4288,
+  "desc": "Roger Corman's two-day wonder: a man-eating plant, and a very young Jack Nicholson as a masochistic dental patient.",
+  "url": "https://dn600204.us.archive.org/0/items/TheLittleShopOfHorrors1960_765/TheLittleShopOfHorrors1960.mp4",
+  "alt": "https://archive.org/download/TheLittleShopOfHorrors1960_765/TheLittleShopOfHorrors1960.mp4",
+  "poster": "https://archive.org/services/img/TheLittleShopOfHorrors1960_765"
+ },
+ {
+  "title": "Detour",
+  "year": 1945,
+  "genre": "Noir & Crime",
+  "dur": 4058,
+  "desc": "A hitchhiking pianist takes one wrong ride and his life unravels. Poverty-row noir perfection.",
+  "url": "https://dn800203.us.archive.org/0/items/Detour/Detour_512kb.mp4",
+  "alt": "https://archive.org/download/Detour/Detour_512kb.mp4",
+  "poster": "https://archive.org/services/img/Detour"
+ },
+ {
+  "title": "D.O.A.",
+  "year": 1950,
+  "genre": "Noir & Crime",
+  "dur": 4990,
+  "desc": "Frank Bigelow has been poisoned and has 24 hours to find his own murderer.",
+  "url": "https://dn601202.us.archive.org/0/items/doa_ipod/doa.mp4",
+  "alt": "https://archive.org/download/doa_ipod/doa.mp4",
+  "poster": "https://archive.org/services/img/doa_ipod"
+ },
+ {
+  "title": "Scarlet Street",
+  "year": 1945,
+  "genre": "Noir & Crime",
+  "dur": 6086,
+  "desc": "Fritz Lang: Edward G. Robinson, Joan Bennett, and a con that ends in madness.",
+  "url": "https://dn600200.us.archive.org/0/items/ScarletStreet/Scarlet_Street_512kb.mp4",
+  "alt": "https://archive.org/download/ScarletStreet/Scarlet_Street_512kb.mp4",
+  "poster": "https://archive.org/services/img/ScarletStreet"
+ },
+ {
+  "title": "The Stranger",
+  "year": 1946,
+  "genre": "Noir & Crime",
+  "dur": 5473,
+  "desc": "Orson Welles directs and stars as a Nazi hiding in small-town Connecticut; Edward G. Robinson hunts him.",
+  "url": "https://dn800308.us.archive.org/0/items/TheStranger_0/The_Stranger_512kb.mp4",
+  "alt": "https://archive.org/download/TheStranger_0/The_Stranger_512kb.mp4",
+  "poster": "https://archive.org/services/img/TheStranger_0"
+ },
+ {
+  "title": "Kansas City Confidential",
+  "year": 1952,
+  "genre": "Noir & Crime",
+  "dur": 5941,
+  "desc": "Framed for an armored-car heist, an ex-con infiltrates the gang to clear his name.",
+  "url": "https://dn801200.us.archive.org/0/items/kansascityconfidencial/kansascityconfidencial_512kb.mp4",
+  "alt": "https://archive.org/download/kansascityconfidencial/kansascityconfidencial_512kb.mp4",
+  "poster": "https://archive.org/services/img/kansascityconfidencial"
+ },
+ {
+  "title": "Suddenly",
+  "year": 1954,
+  "genre": "Noir & Crime",
+  "dur": 4547,
+  "desc": "Frank Sinatra, cast against type, holds a family hostage while waiting to assassinate the President.",
+  "url": "https://dn801204.us.archive.org/0/items/Suddenly_1954/Suddenly_1954.mp4",
+  "alt": "https://archive.org/download/Suddenly_1954/Suddenly_1954.mp4",
+  "poster": "https://archive.org/services/img/Suddenly_1954"
+ },
+ {
+  "title": "Angel and the Badman",
+  "year": 1947,
+  "genre": "Western",
+  "dur": 5973,
+  "desc": "Wounded gunslinger John Wayne is nursed back to health by a Quaker family \u2014 and falls for Gail Russell.",
+  "url": "https://dn600302.us.archive.org/0/items/Angel.and.the.Badman/Angel.and.the.Badman.mp4",
+  "alt": "https://archive.org/download/Angel.and.the.Badman/Angel.and.the.Badman.mp4",
+  "poster": "https://archive.org/services/img/Angel.and.the.Badman"
+ },
+ {
+  "title": "Santa Fe Trail",
+  "year": 1940,
+  "genre": "Western",
+  "dur": 6568,
+  "desc": "Errol Flynn as J.E.B. Stuart and Ronald Reagan as George Custer, chasing abolitionist John Brown.",
+  "url": "https://dn800301.us.archive.org/0/items/SantaFeTrail1940/SantaFeTrail1940_512kb.mp4",
+  "alt": "https://archive.org/download/SantaFeTrail1940/SantaFeTrail1940_512kb.mp4",
+  "poster": "https://archive.org/services/img/SantaFeTrail1940"
+ },
+ {
+  "title": "Abilene Town",
+  "year": 1946,
+  "genre": "Western",
+  "dur": 5361,
+  "desc": "Randolph Scott keeps the peace in a Kansas cattle town caught between ranchers and homesteaders.",
+  "url": "https://dn800208.us.archive.org/0/items/AbileneTown/AbileneTown_512kb.mp4",
+  "alt": "https://archive.org/download/AbileneTown/AbileneTown_512kb.mp4",
+  "poster": "https://archive.org/services/img/AbileneTown"
+ },
+ {
+  "title": "Randy Rides Alone",
+  "year": 1934,
+  "genre": "Western",
+  "dur": 3140,
+  "desc": "A young John Wayne rides into a town terrorized by outlaws and sorts it out the fast way.",
+  "url": "https://dn800301.us.archive.org/0/items/RandyRidesAlone/RandyRideAlone_512kb.mp4",
+  "alt": "https://archive.org/download/RandyRidesAlone/RandyRideAlone_512kb.mp4",
+  "poster": "https://archive.org/services/img/RandyRidesAlone"
+ },
+ {
+  "title": "Plan 9 from Outer Space",
+  "year": 1959,
+  "genre": "Sci-Fi",
+  "dur": 4747,
+  "desc": "Ed Wood's beloved disaster: aliens, zombies, Bela Lugosi footage and cardboard tombstones.",
+  "url": "https://dn600305.us.archive.org/0/items/plan-9-from-outer-space_202009/Plan%209%20from%20Outer%20Space.mp4",
+  "alt": "https://archive.org/download/plan-9-from-outer-space_202009/Plan%209%20from%20Outer%20Space.mp4",
+  "poster": "https://archive.org/services/img/plan-9-from-outer-space_202009"
+ },
+ {
+  "title": "Teenagers from Outer Space",
+  "year": 1959,
+  "genre": "Sci-Fi",
+  "dur": 5129,
+  "desc": "A young alien defies his invasion force to warn Earth \u2014 and their secret weapon is a giant lobster.",
+  "url": "https://dn600302.us.archive.org/0/items/teenagers_from_outerspace/Teenagers_from_Outer_Space_512kb.mp4",
+  "alt": "https://archive.org/download/teenagers_from_outerspace/Teenagers_from_Outer_Space_512kb.mp4",
+  "poster": "https://archive.org/services/img/teenagers_from_outerspace"
+ },
+ {
+  "title": "The Giant Gila Monster",
+  "year": 1959,
+  "genre": "Sci-Fi",
+  "dur": 4423,
+  "desc": "A hot-rodding teen, a missing couple, and a 70-foot lizard loose in Texas.",
+  "url": "https://dn800205.us.archive.org/0/items/giant_gila_monster/giant_gila_monster_512kb.mp4",
+  "alt": "https://archive.org/download/giant_gila_monster/giant_gila_monster_512kb.mp4",
+  "poster": "https://archive.org/services/img/giant_gila_monster"
+ },
+ {
+  "title": "The Lost World",
+  "year": 1925,
+  "genre": "Sci-Fi",
+  "dur": 4085,
+  "desc": "Explorers find living dinosaurs on a South American plateau \u2014 and bring a brontosaurus back to London. The original dinosaur movie.",
+  "url": "https://dn800301.us.archive.org/0/items/lost_world/lost_world_512kb.mp4",
+  "alt": "https://archive.org/download/lost_world/lost_world_512kb.mp4",
+  "poster": "https://archive.org/services/img/lost_world"
+ },
+ {
+  "title": "The General",
+  "year": 1926,
+  "genre": "Classics",
+  "dur": 4039,
+  "desc": "Buster Keaton chases his stolen locomotive through Civil War Georgia. Arguably the greatest silent comedy ever made.",
+  "url": "https://dn800308.us.archive.org/0/items/TheGeneral/The_General_512kb.mp4",
+  "alt": "https://archive.org/download/TheGeneral/The_General_512kb.mp4",
+  "poster": "https://archive.org/services/img/TheGeneral"
+ },
+ {
+  "title": "Steamboat Bill, Jr.",
+  "year": 1928,
+  "genre": "Classics",
+  "dur": 4149,
+  "desc": "Buster Keaton vs. a cyclone \u2014 including the famous falling-house-facade stunt.",
+  "url": "https://dn601206.us.archive.org/0/items/STEAMBOATBILLJR.1928BusterKeaton/STEAMBOAT%20BILL%2C%20JR.%20%281928%29%20--%20Buster%20Keaton.mp4",
+  "alt": "https://archive.org/download/STEAMBOATBILLJR.1928BusterKeaton/STEAMBOAT%20BILL%2C%20JR.%20%281928%29%20--%20Buster%20Keaton.mp4",
+  "poster": "https://archive.org/services/img/STEAMBOATBILLJR.1928BusterKeaton"
+ },
+ {
+  "title": "Sherlock Jr.",
+  "year": 1924,
+  "genre": "Classics",
+  "dur": 2674,
+  "desc": "A projectionist dreams himself into the movie he's showing. Keaton's most inventive 45 minutes.",
+  "url": "https://dn800200.us.archive.org/0/items/sherlockjr1924_201909/Sherlock%20Jr.%20-%20Buster%20Keaton%20%281924%29%20HD%20%5B720p%5D.mp4",
+  "alt": "https://archive.org/download/sherlockjr1924_201909/Sherlock%20Jr.%20-%20Buster%20Keaton%20%281924%29%20HD%20%5B720p%5D.mp4",
+  "poster": "https://archive.org/services/img/sherlockjr1924_201909"
+ },
+ {
+  "title": "The Phantom of the Opera",
+  "year": 1925,
+  "genre": "Classics",
+  "dur": 6389,
+  "desc": "Lon Chaney as the Phantom haunting the Paris Opera House \u2014 the unmasking scene still shocks a century later.",
+  "url": "https://dn600306.us.archive.org/0/items/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
+  "alt": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
+  "poster": "https://archive.org/services/img/ThePhantomoftheOpera"
+ },
+ {
+  "title": "The Most Dangerous Game",
+  "year": 1932,
+  "genre": "Classics",
+  "dur": 3754,
+  "desc": "Shipwrecked hunters wash up on an island where the host hunts the most dangerous game of all: man.",
+  "url": "https://dn600302.us.archive.org/0/items/TheMostDangerousGame/TheMostDangerousGame_512kb.mp4",
+  "alt": "https://archive.org/download/TheMostDangerousGame/TheMostDangerousGame_512kb.mp4",
+  "poster": "https://archive.org/services/img/TheMostDangerousGame"
+ },
+ {
+  "title": "Gulliver's Travels",
+  "year": 1939,
+  "genre": "Family",
+  "dur": 4360,
+  "desc": "Fleischer's Technicolor feature: Gulliver washes ashore in Lilliput and gets tied up in a tiny war.",
+  "url": "https://dn801204.us.archive.org/0/items/gullivers_travels1939/gullivers_travels1939_512kb.mp4",
+  "alt": "https://archive.org/download/gullivers_travels1939/gullivers_travels1939_512kb.mp4",
+  "poster": "https://archive.org/services/img/gullivers_travels1939"
+ },
+ {
+  "title": "Jungle Book",
+  "year": 1942,
+  "genre": "Family",
+  "dur": 6294,
+  "desc": "Sabu as Mowgli, raised by wolves in Technicolor, facing Shere Khan the tiger and men hunting buried treasure.",
+  "url": "https://dn800208.us.archive.org/0/items/JungleBook1942_201701/Jungle%20Book%20%281942%29.mp4",
+  "alt": "https://archive.org/download/JungleBook1942_201701/Jungle%20Book%20%281942%29.mp4",
+  "poster": "https://archive.org/services/img/JungleBook1942_201701"
+ },
+ {
+  "title": "The Jackie Robinson Story",
+  "year": 1950,
+  "genre": "Classics",
+  "dur": 4609,
+  "desc": "Jackie Robinson plays himself, from the Negro leagues to breaking baseball's color barrier with Brooklyn.",
+  "url": "https://dn600300.us.archive.org/0/items/Jackie_Robinson_Story_The/jrs_512kb.mp4",
+  "alt": "https://archive.org/download/Jackie_Robinson_Story_The/jrs_512kb.mp4",
+  "poster": "https://archive.org/services/img/Jackie_Robinson_Story_The"
+ }
+];
+var $=function(id){return document.getElementById(id)};
+function bulbs(el){for(var i=0;i<22;i++){el.appendChild(document.createElement('i'))}}
+bulbs($('bulbsTop'));bulbs($('bulbsBot'));
+document.querySelector('.seats').innerHTML=new Array(15).join('<div class="seat"></div>');
+function runtime(s){var m=Math.round(s/60);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+' min'}
+var feat=MOVIES[new Date().getDate()%MOVIES.length];
+$('featTitle').textContent=feat.title;
+$('featSub').textContent=feat.year+' · '+feat.genre+' · '+runtime(feat.dur)+' — plus '+(MOVIES.length-1)+' more classics inside';
+var genres=['All'].concat(MOVIES.map(function(m){return m.genre}).filter(function(g,i,a){return a.indexOf(g)===i}));
+genres.forEach(function(g){var b=document.createElement('button');b.className='chip'+(g==='All'?' on':'');b.textContent=g;
+ b.onclick=function(){document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');render(g)};
+ $('chips').appendChild(b)});
+function render(g){var box=$('posters');box.innerHTML='';
+ MOVIES.filter(function(m){return g==='All'||m.genre===g}).forEach(function(m){
+  var b=document.createElement('button');b.className='poster';b.setAttribute('aria-label','Watch '+m.title);
+  b.innerHTML='<div class="art"><img loading="lazy" alt="" src="'+m.poster+'"></div><div class="meta"><div class="t"></div><div class="y">'+m.year+' · '+m.genre+' · '+runtime(m.dur)+'</div></div>';
+  b.querySelector('.t').textContent=m.title;
+  b.onclick=function(){walkIn(m)};box.appendChild(b)})}
+render('All');
+var video=$('video'),current=null,triedAlt=false;
+function walkIn(m){current=m;triedAlt=false;
+ $('walkText').textContent='WALKING IN…';$('walkin').classList.add('show');
+ setTimeout(function(){
+  $('outside').style.display='none';$('inside').classList.add('show');
+  $('screenwrap').classList.remove('open');$('loading').style.display='flex';
+  $('loadTitle').textContent=m.title;$('npTitle').textContent=m.title;
+  $('npMeta').textContent=m.year+' · '+m.genre+' · '+runtime(m.dur);$('npDesc').textContent=m.desc;
+  window.scrollTo(0,0);
+  video.poster=m.poster;video.src=m.url;video.load();
+  var p=video.play();if(p&&p.catch)p.catch(function(){});
+  setTimeout(function(){$('walkin').classList.remove('show');
+    setTimeout(function(){$('screenwrap').classList.add('open')},350)},450);
+ },1150)}
+video.addEventListener('playing',function(){$('loading').style.display='none'});
+video.addEventListener('canplay',function(){$('loading').style.display='none'});
+video.addEventListener('error',function(){if(current&&!triedAlt){triedAlt=true;video.src=current.alt;video.load();var p=video.play();if(p&&p.catch)p.catch(function(){})}},true);
+$('backBtn').onclick=function(){video.pause();video.removeAttribute('src');video.load();
+ $('inside').classList.remove('show');$('outside').style.display='';window.scrollTo(0,0)};
+$('restartBtn').onclick=function(){video.currentTime=0;video.play()};
+$('fsBtn').onclick=function(){var el=$('screenwrap');
+ if(el.requestFullscreen)el.requestFullscreen();
+ else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()};
+</script></body></html>
