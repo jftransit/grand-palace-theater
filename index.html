@@ -110,7 +110,7 @@ video{width:100%;height:100%;display:block;background:#000}
 <section id="inside"><div class="stage">
  <div class="proscenium"><div class="valance"></div>
   <div class="screenwrap" id="screenwrap">
-   <div id="loading"><div class="big" id="loadTitle"></div><div class="small">Dimming the lights… your movie is starting.</div></div>
+   <div id="loading"><div class="big" id="loadTitle"></div><div class="small">Dimming the lights… raising the curtain. Classics can take a few seconds to start.</div></div>
    <video id="video" controls playsinline preload="auto"></video>
    <div class="curtain l"></div><div class="curtain r"></div>
   </div>
@@ -488,6 +488,7 @@ function walkIn(m){current=m;triedAlt=false;
   $('npMeta').textContent=m.year+' · '+m.genre+' · '+runtime(m.dur);$('npDesc').textContent=m.desc;
   window.scrollTo(0,0);
   video.poster=m.poster;video.src=m.url;video.load();
+  clearTimeout(window._stall);window._stall=setTimeout(function(){if(current===m&&!triedAlt&&video.readyState<3){triedAlt=true;video.src=m.alt;video.load();var q=video.play();if(q&&q.catch)q.catch(function(){})}},22000);
   var p=video.play();if(p&&p.catch)p.catch(function(){});
   setTimeout(function(){$('walkin').classList.remove('show');
     setTimeout(function(){$('screenwrap').classList.add('open')},350)},450);
